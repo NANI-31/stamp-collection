@@ -6,6 +6,8 @@ function StampList() {
   const [searchText, setSearchText] = useState('')
   const [selectedCountry, setSelectedCountry] = useState('')
   const [selectedYear, setSelectedYear] = useState('')
+  const [sortBy, setSortBy] = useState('id')
+  const [sortOrder, setSortOrder] = useState('asc')
 
   // Get unique countries and years for filter dropdowns
   const countries = useMemo(() => {
@@ -33,10 +35,44 @@ function StampList() {
     })
   }, [searchText, selectedCountry, selectedYear])
 
+  // Sort filtered stamps
+  const sortedAndFilteredStamps = useMemo(() => {
+    const sorted = [...filteredStamps]
+
+    sorted.sort((a, b) => {
+      let compareValue = 0
+
+      switch (sortBy) {
+        case 'title':
+          compareValue = a.title.localeCompare(b.title)
+          break
+        case 'year':
+          compareValue = a.year - b.year
+          break
+        case 'country':
+          compareValue = a.country.localeCompare(b.country)
+          break
+        case 'value':
+          compareValue = a.value - b.value
+          break
+        case 'id':
+        default:
+          compareValue = a.id - b.id
+          break
+      }
+
+      return sortOrder === 'asc' ? compareValue : -compareValue
+    })
+
+    return sorted
+  }, [filteredStamps, sortBy, sortOrder])
+
   const handleResetFilters = () => {
     setSearchText('')
     setSelectedCountry('')
     setSelectedYear('')
+    setSortBy('id')
+    setSortOrder('asc')
   }
 
   return (
@@ -109,16 +145,54 @@ function StampList() {
               </button>
             </div>
           </div>
+
+          {/* Sorting Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Sort By */}
+            <div>
+              <label htmlFor="sortBy" className="block text-sm font-medium text-gray-700 mb-2">
+                Sort By
+              </label>
+              <select
+                id="sortBy"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              >
+                <option value="id">Default (ID)</option>
+                <option value="title">Name</option>
+                <option value="year">Date (Year)</option>
+                <option value="country">Country</option>
+                <option value="value">Value</option>
+              </select>
+            </div>
+
+            {/* Sort Order */}
+            <div>
+              <label htmlFor="sortOrder" className="block text-sm font-medium text-gray-700 mb-2">
+                Sort Order
+              </label>
+              <select
+                id="sortOrder"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              >
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         {/* Results Count */}
         <div className="mt-4 text-sm text-gray-600">
-          Showing {filteredStamps.length} of {mockStamps.length} stamps
+          Showing {sortedAndFilteredStamps.length} of {mockStamps.length} stamps
         </div>
       </div>
 
       {/* Stamps Grid */}
-      {filteredStamps.length === 0 ? (
+      {sortedAndFilteredStamps.length === 0 ? (
         <div className="bg-white rounded-lg shadow-md p-8 text-center">
           <p className="text-gray-500 text-lg">No stamps found matching your criteria.</p>
           <button
@@ -130,12 +204,8 @@ function StampList() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredStamps.map(stamp => (
-            <Link
-              key={stamp.id}
-              to={`/stamps/${stamp.id}`}
-              className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow"
-            >
+          {sortedAndFilteredStamps.map(stamp => (
+            <div key={stamp.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
               <img
                 src={stamp.image_url}
                 alt={stamp.title}

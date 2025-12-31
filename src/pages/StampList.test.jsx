@@ -225,4 +225,196 @@ describe('StampList', () => {
       expect(images[0]).toHaveAttribute('alt', 'Queen Elizabeth II')
     })
   })
+
+  describe('Sorting Functionality', () => {
+    it('shows sorting controls', () => {
+      render(<StampList />)
+      expect(screen.getByLabelText('Sort By')).toBeInTheDocument()
+      expect(screen.getByLabelText('Sort Order')).toBeInTheDocument()
+    })
+
+    it('sorts stamps by title ascending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'title' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'asc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Brandenburg Gate')
+      expect(stampTitles[1]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[2]).toHaveTextContent('Mount Fuji')
+      expect(stampTitles[3]).toHaveTextContent('Queen Elizabeth II')
+      expect(stampTitles[4]).toHaveTextContent('Statue of Liberty')
+      expect(stampTitles[5]).toHaveTextContent('Sydney Opera House')
+    })
+
+    it('sorts stamps by title descending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'title' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'desc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Sydney Opera House')
+      expect(stampTitles[1]).toHaveTextContent('Statue of Liberty')
+      expect(stampTitles[2]).toHaveTextContent('Queen Elizabeth II')
+      expect(stampTitles[3]).toHaveTextContent('Mount Fuji')
+      expect(stampTitles[4]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[5]).toHaveTextContent('Brandenburg Gate')
+    })
+
+    it('sorts stamps by year ascending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'year' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'asc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Queen Elizabeth II')
+      expect(stampTitles[1]).toHaveTextContent('Sydney Opera House')
+      expect(stampTitles[2]).toHaveTextContent('Statue of Liberty')
+      expect(stampTitles[3]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[4]).toHaveTextContent('Brandenburg Gate')
+      expect(stampTitles[5]).toHaveTextContent('Mount Fuji')
+    })
+
+    it('sorts stamps by year descending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'year' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'desc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Mount Fuji')
+      expect(stampTitles[1]).toHaveTextContent('Brandenburg Gate')
+      expect(stampTitles[2]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[3]).toHaveTextContent('Statue of Liberty')
+      expect(stampTitles[4]).toHaveTextContent('Sydney Opera House')
+      expect(stampTitles[5]).toHaveTextContent('Queen Elizabeth II')
+    })
+
+    it('sorts stamps by country ascending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'country' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'asc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Sydney Opera House')
+      expect(stampTitles[1]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[2]).toHaveTextContent('Brandenburg Gate')
+      expect(stampTitles[3]).toHaveTextContent('Mount Fuji')
+      expect(stampTitles[4]).toHaveTextContent('Queen Elizabeth II')
+      expect(stampTitles[5]).toHaveTextContent('Statue of Liberty')
+    })
+
+    it('sorts stamps by country descending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'country' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'desc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Statue of Liberty')
+      expect(stampTitles[1]).toHaveTextContent('Queen Elizabeth II')
+      expect(stampTitles[2]).toHaveTextContent('Mount Fuji')
+      expect(stampTitles[3]).toHaveTextContent('Brandenburg Gate')
+      expect(stampTitles[4]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[5]).toHaveTextContent('Sydney Opera House')
+    })
+
+    it('sorts stamps by value ascending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'value' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'asc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Queen Elizabeth II')
+      expect(stampTitles[1]).toHaveTextContent('Mount Fuji')
+      expect(stampTitles[2]).toHaveTextContent('Brandenburg Gate')
+      expect(stampTitles[3]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[4]).toHaveTextContent('Sydney Opera House')
+      expect(stampTitles[5]).toHaveTextContent('Statue of Liberty')
+    })
+
+    it('sorts stamps by value descending', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+
+      fireEvent.change(sortBySelect, { target: { value: 'value' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'desc' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      expect(stampTitles[0]).toHaveTextContent('Statue of Liberty')
+      expect(stampTitles[1]).toHaveTextContent('Sydney Opera House')
+      expect(stampTitles[2]).toHaveTextContent('Eiffel Tower')
+      expect(stampTitles[3]).toHaveTextContent('Brandenburg Gate')
+      expect(stampTitles[4]).toHaveTextContent('Mount Fuji')
+      expect(stampTitles[5]).toHaveTextContent('Queen Elizabeth II')
+    })
+
+    it('combines sorting with filtering', () => {
+      render(<StampList />)
+      const searchInput = screen.getByPlaceholderText(/search by title/i)
+      const sortBySelect = screen.getByLabelText('Sort By')
+
+      fireEvent.change(searchInput, { target: { value: 'commemorative' } })
+      fireEvent.change(sortBySelect, { target: { value: 'year' } })
+
+      const stampTitles = screen.getAllByRole('heading', { level: 3 })
+      // Filtered stamps with "commemorative": Statue of Liberty (1986), Brandenburg Gate (1990)
+      // Sorted by year ascending
+      expect(stampTitles.length).toBe(2)
+      expect(stampTitles[0]).toHaveTextContent('Statue of Liberty')
+      expect(stampTitles[1]).toHaveTextContent('Brandenburg Gate')
+    })
+
+    it('resets sorting when reset button is clicked', () => {
+      render(<StampList />)
+      const sortBySelect = screen.getByLabelText('Sort By')
+      const sortOrderSelect = screen.getByLabelText('Sort Order')
+      const resetButton = screen.getByText('Reset Filters')
+
+      fireEvent.change(sortBySelect, { target: { value: 'title' } })
+      fireEvent.change(sortOrderSelect, { target: { value: 'desc' } })
+
+      fireEvent.click(resetButton)
+
+      expect(sortBySelect.value).toBe('id')
+      expect(sortOrderSelect.value).toBe('asc')
+    })
+
+    it('shows all sort options in Sort By dropdown', () => {
+      render(<StampList />)
+
+      expect(screen.getByRole('option', { name: 'Default (ID)' })).toBeInTheDocument()
+      expect(screen.getByRole('option', { name: 'Name' })).toBeInTheDocument()
+      expect(screen.getByRole('option', { name: 'Date (Year)' })).toBeInTheDocument()
+      expect(screen.getByRole('option', { name: 'Country' })).toBeInTheDocument()
+      expect(screen.getByRole('option', { name: 'Value' })).toBeInTheDocument()
+    })
+
+    it('shows all sort order options', () => {
+      render(<StampList />)
+
+      expect(screen.getByRole('option', { name: 'Ascending' })).toBeInTheDocument()
+      expect(screen.getByRole('option', { name: 'Descending' })).toBeInTheDocument()
+    })
+  })
 })

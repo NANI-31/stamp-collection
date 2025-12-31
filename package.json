@@ -1,0 +1,19 @@
+{
+  "name": "stamp-collection",
+  "version": "0.1.0",
+  "description": "Stamp collection web app built with React and Tailwind CSS",
+  "private": true,
+  "scripts": {
+    "start": "echo 'To be implemented'",
+    "build": "echo 'To be implemented'",
+    "test": "echo 'To be implemented'"
+  },
+  "keywords": [
+    "stamps",
+    "collection",
+    "react",
+    "tailwindcss"
+  ],
+  "author": "Jarvis Autonomous Coding System",
+  "license": "MIT"
+}

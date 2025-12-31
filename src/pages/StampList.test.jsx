@@ -1,15 +1,20 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { BrowserRouter } from 'react-router-dom'
 import StampList from './StampList'
+
+const renderWithRouter = (component) => {
+  return render(<BrowserRouter>{component}</BrowserRouter>)
+}
 
 describe('StampList', () => {
   it('renders the stamp list page with title', () => {
-    render(<StampList />)
+    renderWithRouter(<StampList />)
     expect(screen.getByText('My Stamp Collection')).toBeInTheDocument()
   })
 
   it('displays all stamps initially', () => {
-    render(<StampList />)
+    renderWithRouter(<StampList />)
     expect(screen.getByText('Queen Elizabeth II')).toBeInTheDocument()
     expect(screen.getByText('Statue of Liberty')).toBeInTheDocument()
     expect(screen.getByText('Brandenburg Gate')).toBeInTheDocument()
@@ -19,13 +24,13 @@ describe('StampList', () => {
   })
 
   it('shows the correct count of stamps', () => {
-    render(<StampList />)
+    renderWithRouter(<StampList />)
     expect(screen.getByText('Showing 6 of 6 stamps')).toBeInTheDocument()
   })
 
   describe('Search Functionality', () => {
     it('filters stamps by title', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
 
       fireEvent.change(searchInput, { target: { value: 'Eiffel' } })
@@ -36,7 +41,7 @@ describe('StampList', () => {
     })
 
     it('filters stamps by description', async () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
 
       fireEvent.change(searchInput, { target: { value: 'commemorat' } })
@@ -49,7 +54,7 @@ describe('StampList', () => {
     })
 
     it('filters stamps by country in search', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
 
       fireEvent.change(searchInput, { target: { value: 'Japan' } })
@@ -59,7 +64,7 @@ describe('StampList', () => {
     })
 
     it('search is case insensitive', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
 
       fireEvent.change(searchInput, { target: { value: 'QUEEN' } })
@@ -68,7 +73,7 @@ describe('StampList', () => {
     })
 
     it('shows no results message when search has no matches', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
 
       fireEvent.change(searchInput, { target: { value: 'nonexistent' } })
@@ -80,7 +85,7 @@ describe('StampList', () => {
 
   describe('Country Filter', () => {
     it('filters stamps by country', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const countrySelect = screen.getByLabelText('Country')
 
       fireEvent.change(countrySelect, { target: { value: 'United Kingdom' } })
@@ -91,7 +96,7 @@ describe('StampList', () => {
     })
 
     it('shows all countries in dropdown', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const countrySelect = screen.getByLabelText('Country')
 
       expect(countrySelect).toBeInTheDocument()
@@ -107,7 +112,7 @@ describe('StampList', () => {
 
   describe('Year Filter', () => {
     it('filters stamps by year', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const yearSelect = screen.getByLabelText('Year')
 
       fireEvent.change(yearSelect, { target: { value: '1952' } })
@@ -118,7 +123,7 @@ describe('StampList', () => {
     })
 
     it('shows all years in dropdown sorted descending', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const yearSelect = screen.getByLabelText('Year')
 
       expect(yearSelect).toBeInTheDocument()
@@ -134,7 +139,7 @@ describe('StampList', () => {
 
   describe('Combined Filters', () => {
     it('combines search text with country filter', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
       const countrySelect = screen.getByLabelText('Country')
 
@@ -147,7 +152,7 @@ describe('StampList', () => {
     })
 
     it('combines country and year filters', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const countrySelect = screen.getByLabelText('Country')
       const yearSelect = screen.getByLabelText('Year')
 
@@ -162,7 +167,7 @@ describe('StampList', () => {
 
   describe('Reset Filters', () => {
     it('resets all filters when reset button is clicked', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
       const countrySelect = screen.getByLabelText('Country')
       const yearSelect = screen.getByLabelText('Year')
@@ -183,7 +188,7 @@ describe('StampList', () => {
     })
 
     it('shows clear filters button in no results message', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const searchInput = screen.getByPlaceholderText(/search by title/i)
 
       fireEvent.change(searchInput, { target: { value: 'nonexistent' } })
@@ -200,7 +205,7 @@ describe('StampList', () => {
 
   describe('Stamp Display', () => {
     it('displays stamp details correctly', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
 
       expect(screen.getByText('Queen Elizabeth II')).toBeInTheDocument()
       expect(screen.getAllByText('Country:').length).toBeGreaterThan(0)
@@ -213,7 +218,7 @@ describe('StampList', () => {
     })
 
     it('renders stamp images', () => {
-      render(<StampList />)
+      renderWithRouter(<StampList />)
       const images = screen.getAllByRole('img')
 
       expect(images).toHaveLength(6)

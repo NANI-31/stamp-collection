@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "description": "Stamp collection web app built with React and Tailwind CSS",
   "private": true,
+  "type": "module",
   "scripts": {
-    "start": "echo 'To be implemented'",
-    "build": "echo 'To be implemented'",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite",
     "test": "echo 'To be implemented'"
   },
   "keywords": [
@@ -15,5 +18,17 @@
     "tailwindcss"
   ],
   "author": "Jarvis Autonomous Coding System",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.2",
+    "vite": "^5.4.21"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19"
+  }
 }

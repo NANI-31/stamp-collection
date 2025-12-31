@@ -71,25 +71,67 @@ Preview the production build locally:
 npm run preview
 ```
 
+## Testing
+
+This project uses **Vitest** as the testing framework with React Testing Library for component testing.
+
+### Running Tests
+
+```bash
+# Run all tests once
+npm test
+
+# Run tests in watch mode (interactive)
+npm run test:watch
+
+# Run tests with UI interface
+npm run test:ui
+
+# Run tests with coverage report
+npm run test:coverage
+```
+
+### Test Structure
+
+- Test files are located alongside source files with `.test.jsx` extension
+- Test setup is configured in `src/test/setup.js`
+- Vitest configuration is in `vitest.config.js`
+
+### Test Coverage
+
+Current test coverage includes:
+- Component rendering tests
+- User interaction tests
+- Edge case handling
+- CSS class validation
+- Accessibility testing
+
 ## Project Structure
 
 ```
 stamp-collection/
 ├── src/
-│   ├── components/     # Reusable React components
-│   │   └── Header.jsx  # Navigation header component
-│   ├── pages/          # Page components
-│   │   └── Home.jsx    # Homepage component
-│   ├── utils/          # Utility functions
-│   ├── styles/         # CSS and Tailwind styles
-│   │   └── index.css   # Main CSS file with Tailwind directives
-│   ├── App.jsx         # Main App component with routing
-│   └── main.jsx        # Application entry point
-├── index.html          # HTML template
-├── vite.config.js      # Vite configuration
-├── tailwind.config.js  # Tailwind CSS configuration
-├── postcss.config.js   # PostCSS configuration
-└── package.json        # Project dependencies and scripts
+│   ├── components/        # Reusable React components
+│   │   ├── Header.jsx     # Navigation header component
+│   │   └── Header.test.jsx # Header component tests
+│   ├── pages/             # Page components
+│   │   ├── Home.jsx       # Homepage component
+│   │   └── Home.test.jsx  # Home page tests
+│   ├── test/              # Test configuration
+│   │   └── setup.js       # Vitest setup file
+│   ├── utils/             # Utility functions
+│   ├── styles/            # CSS and Tailwind styles
+│   │   └── index.css      # Main CSS file with Tailwind directives
+│   ├── App.jsx            # Main App component with routing
+│   ├── App.test.jsx       # App component tests
+│   ├── main.jsx           # Application entry point
+│   └── main.test.jsx      # Main entry tests
+├── index.html             # HTML template
+├── vite.config.js         # Vite configuration
+├── vitest.config.js       # Vitest configuration
+├── tailwind.config.js     # Tailwind CSS configuration
+├── postcss.config.js      # PostCSS configuration
+└── package.json           # Project dependencies and scripts
 ```
 
 ## Available Scripts
@@ -98,7 +140,10 @@ stamp-collection/
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
 - `npm start` - Alias for `npm run dev`
-- `npm test` - Run tests (to be implemented)
+- `npm test` - Run tests once
+- `npm run test:watch` - Run tests in watch mode
+- `npm run test:ui` - Run tests with UI interface
+- `npm run test:coverage` - Run tests with coverage report
 
 ## Development
 
